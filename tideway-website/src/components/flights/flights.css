@@ -1,0 +1,784 @@
+@config "../../../design/design-config.ts";
+.desk {
+  width: theme(tideway.layout.desk);
+  margin: auto;
+}
+.queryShell {
+  padding: theme(tideway.space.s18) 0 theme(tideway.space.s14);
+  background: theme(tideway.colors.surface);
+  box-shadow: theme(tideway.shadows.search);
+  position: relative;
+  z-index: theme(tideway.layers.search);
+}
+.routeBar {
+  display: grid;
+  grid-template-columns: theme(tideway.grid.search);
+  gap: theme(tideway.space.s2);
+}
+.routeCell {
+  padding: theme(tideway.space.s10) theme(tideway.space.s15);
+  background: var(--mist);
+  position: relative;
+}
+.routeCell:first-child {
+  border-radius: theme(tideway.radius.chip) 0 0 theme(tideway.radius.chip);
+  padding-right: theme(tideway.space.s20);
+}
+.routeCell:nth-child(2) {
+  padding-left: theme(tideway.space.s24);
+}
+.routeCell,
+.routeCell label,
+.routeCell .tight {
+  gap: theme(tideway.space.s4);
+  font-size: theme(tideway.typography.size.caption);
+  color: var(--muted);
+  text-align: left;
+}
+.routeBar .routeCell :is(input, select, b) {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  min-height: theme(tideway.components.search.valueHeight);
+  font-weight: theme(tideway.typography.weight.semibold);
+  font-size: theme(tideway.typography.size.intro);
+  line-height: theme(tideway.typography.leading.l22);
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: theme(tideway.space.s5);
+  text-overflow: ellipsis;
+}
+.routeBar .swap {
+  background: theme(tideway.colors.surface);
+  color: var(--blue);
+  width: theme(tideway.components.search.swap);
+  height: theme(tideway.components.search.swap);
+  border-radius: theme(tideway.radius.round);
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -18px;
+  top: calc(50% - 17px);
+  z-index: theme(tideway.layers.raised);
+  box-shadow: theme(tideway.shadows.swap);
+}
+.routeBar .btn {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 theme(tideway.radius.chip) theme(tideway.radius.chip) 0;
+  font-size: theme(tideway.typography.size.action);
+}
+.partyPop {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: theme(tideway.layout.party);
+  box-shadow: theme(tideway.shadows.popover);
+  z-index: theme(tideway.layers.popover);
+}
+.specials {
+  gap: theme(tideway.space.s9);
+}
+.specials span {
+  font-weight: theme(tideway.typography.weight.regular);
+  color: var(--muted);
+}
+.specials button {
+  font-size: theme(tideway.typography.size.secondary);
+  border: theme(tideway.border.thin) solid theme(tideway.colors.chipBorder);
+  border-radius: theme(tideway.radius.pill);
+  padding: theme(tideway.space.s4) theme(tideway.space.s12);
+}
+.specials button[aria-pressed="true"],
+.specials button:hover,
+.fareChoices button[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: var(--sky);
+}
+.stage {
+  padding: theme(tideway.space.s24) 0 theme(tideway.space.s50);
+  min-height: 80vh;
+}
+.listing,
+.review {
+  display: grid;
+  grid-template-columns: theme(tideway.grid.listing);
+  gap: theme(tideway.space.s22);
+  align-items: start;
+}
+.listing {
+  max-width: theme(tideway.layout.listing);
+}
+.paper {
+  background: theme(tideway.colors.surface);
+  padding: theme(tideway.space.s20);
+  border: theme(tideway.border.thin) solid theme(tideway.colors.paperBorder);
+  border-radius: theme(tideway.radius.paper);
+  box-shadow: theme(tideway.shadows.paper);
+}
+.filters > .line {
+  padding-bottom: theme(tideway.space.s18);
+  border-bottom: theme(tideway.border.thin) solid var(--line);
+}
+.filterBody {
+  padding-top: theme(tideway.space.s20);
+}
+.filterBody > b,
+.smart > b {
+  font-size: theme(tideway.typography.size.intro);
+}
+.smart {
+  border: theme(tideway.border.thin) solid theme(tideway.colors.filterBorder);
+  background: theme(tideway.colors.filterBg);
+  border-radius: theme(tideway.radius.chip);
+  padding: theme(tideway.space.s12);
+}
+.smart textarea {
+  resize: vertical;
+  border-color: var(--line);
+  padding: theme(tideway.space.s10);
+  min-height: theme(tideway.components.search.filterHeight);
+}
+.smart .btn {
+  margin: 0;
+  width: 100%;
+  min-height: theme(tideway.components.search.filterButton);
+}
+.smart .btn:disabled {
+  background: theme(tideway.colors.disabledBg);
+  color: theme(tideway.colors.disabledText);
+  opacity: 1;
+}
+.filters .check {
+  flex-direction: row;
+  min-height: theme(tideway.components.search.filterRow);
+  font-weight: theme(tideway.typography.weight.regular);
+}
+.filters .tiles button {
+  font-size: theme(tideway.typography.size.compact);
+}
+.resultList {
+  display: flex;
+  flex-direction: column;
+  gap: theme(tideway.space.s21);
+}
+.offers {
+  display: grid;
+  grid-template-columns: theme(tideway.grid.equalThree);
+  gap: theme(tideway.space.s10);
+  position: relative;
+  padding: 0 theme(tideway.space.s8);
+}
+.offers > div {
+  display: flex;
+  align-items: center;
+  gap: theme(tideway.space.s12);
+  padding: theme(tideway.space.s12) theme(tideway.space.s20);
+  background: theme(tideway.colors.offerBlue);
+  border-radius: theme(tideway.radius.offer);
+}
+.offers > div:nth-of-type(2) {
+  background: theme(tideway.colors.offerMint);
+}
+.offers > div:nth-of-type(3) {
+  background: theme(tideway.colors.offerLilac);
+}
+.offers svg {
+  color: var(--blue);
+}
+.offers p {
+  font-size: theme(tideway.typography.size.secondary);
+}
+.offers b {
+  font-size: theme(tideway.typography.size.label);
+}
+.offers button {
+  position: absolute;
+  top: calc(50% - 14px);
+  background: theme(tideway.colors.surface);
+  height: theme(tideway.components.search.carousel);
+  width: theme(tideway.components.search.carousel);
+  display: grid;
+  place-items: center;
+  border-radius: theme(tideway.radius.round);
+  box-shadow: theme(tideway.shadows.carousel);
+}
+.offers button:last-child {
+  right: 0;
+}
+.offers button svg {
+  width: theme(tideway.components.search.arrow);
+}
+.dates,
+.sorts {
+  display: grid;
+  padding: 0;
+  overflow: hidden;
+}
+.dates {
+  grid-template-columns: theme(tideway.grid.dates);
+}
+.dates button,
+.sorts button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: theme(tideway.space.s3);
+  border-right: theme(tideway.border.thin) solid var(--line);
+  padding: theme(tideway.space.s9) theme(tideway.space.s3);
+  font-size: theme(tideway.typography.size.secondary);
+  color: var(--muted);
+}
+.dates button:last-child,
+.sorts button:last-child {
+  border-right: none;
+}
+.dates button:hover,
+.sorts button:hover {
+  background: theme(tideway.colors.hover);
+}
+.dates button[aria-pressed="true"] {
+  box-shadow: theme(tideway.shadows.activeDate);
+  background: theme(tideway.colors.active);
+}
+.dates b {
+  color: var(--ink);
+  font-size: theme(tideway.typography.size.body);
+}
+.sorts {
+  grid-template-columns: theme(tideway.grid.sorts);
+}
+.sorts button {
+  font-size: theme(tideway.typography.size.label);
+  padding: theme(tideway.space.s12) theme(tideway.space.s3);
+  color: var(--ink);
+}
+.dates button[aria-pressed="true"],
+.dates button[aria-pressed="true"] b,
+.sorts button[aria-pressed="true"],
+.sorts button[aria-pressed="true"] small {
+  color: var(--blue);
+}
+.success,
+.dates b.success {
+  color: theme(tideway.colors.savings);
+}
+.result {
+  position: relative;
+  padding: theme(tideway.space.s23) theme(tideway.space.s20)
+    theme(tideway.space.s10);
+}
+.flag {
+  position: absolute;
+  top: -11px;
+  left: 20px;
+  background: theme(tideway.colors.surface);
+  border: theme(tideway.border.thin) solid theme(tideway.colors.flag);
+  border-radius: theme(tideway.radius.review);
+  display: flex;
+  align-items: center;
+  gap: theme(tideway.space.s4);
+  font-size: theme(tideway.typography.size.caption);
+  color: var(--blue);
+  font-weight: theme(tideway.typography.weight.semibold);
+  padding: 0 theme(tideway.space.s7);
+}
+.flightRow {
+  display: grid;
+  grid-template-columns: theme(tideway.grid.flight);
+  align-items: center;
+  gap: theme(tideway.space.s15);
+}
+.carrier,
+.wing {
+  display: flex;
+  align-items: center;
+  gap: theme(tideway.space.s10);
+}
+.carrier b {
+  font-size: theme(tideway.typography.size.label);
+}
+.wing {
+  background: var(--blue);
+  color: theme(tideway.colors.surface);
+  border-radius: theme(tideway.radius.seat) theme(tideway.radius.sheet)
+    theme(tideway.radius.seat) theme(tideway.radius.sheet);
+  width: theme(tideway.components.carrier.width);
+  height: theme(tideway.components.carrier.height);
+  justify-content: center;
+}
+.flightTime b,
+.flightCost b {
+  font-size: theme(tideway.typography.size.price);
+  line-height: theme(tideway.typography.leading.l27);
+  letter-spacing: theme(tideway.typography.tracking.price);
+  font-weight: theme(tideway.typography.weight.bold);
+}
+.flightTime,
+.journey {
+  text-align: center;
+}
+.journey {
+  font-size: theme(tideway.typography.size.secondary);
+  color: var(--muted);
+}
+.rail {
+  height: 1px;
+  background: theme(tideway.colors.rail);
+  position: relative;
+  margin: theme(tideway.space.s6) auto;
+  width: theme(tideway.components.journey.length);
+}
+.rail:before,
+.rail:after {
+  content: "";
+  height: theme(tideway.components.journey.dot);
+  width: theme(tideway.components.journey.dot);
+  background: theme(tideway.colors.rail);
+  border-radius: 100%;
+  position: absolute;
+  top: -2px;
+  left: 0;
+}
+.rail:after {
+  right: 0;
+  left: auto;
+}
+.flightCost {
+  text-align: right;
+  display: grid;
+  gap: theme(tideway.space.s2);
+}
+.flightCost strong {
+  font-size: theme(tideway.typography.size.caption);
+}
+.flightRow .btn {
+  margin: auto 0;
+  width: 100%;
+  font-size: theme(tideway.typography.size.intro);
+}
+.resultFoot {
+  padding-top: theme(tideway.space.s8);
+  margin-top: theme(tideway.space.s14);
+  border-top: theme(tideway.border.thin) solid theme(tideway.colors.divider);
+  font-size: theme(tideway.typography.size.secondary);
+}
+.resultFoot .check {
+  font-weight: theme(tideway.typography.weight.regular);
+  gap: theme(tideway.space.s7);
+}
+.resultFoot input[type="checkbox"] {
+  width: theme(tideway.components.checkbox.compact);
+  height: theme(tideway.components.checkbox.compact);
+}
+.review {
+  grid-template-columns: theme(tideway.grid.review);
+  gap: theme(tideway.space.s20);
+  align-items: stretch;
+}
+.review .paper {
+  border-radius: theme(tideway.radius.review);
+  padding: theme(tideway.space.s22);
+}
+.review h2 {
+  font-size: theme(tideway.typography.size.route);
+  line-height: theme(tideway.typography.leading.l34);
+}
+.review h3 {
+  font-size: theme(tideway.typography.size.reviewTitle);
+}
+.coupon {
+  position: relative;
+}
+.coupon input:not([type="checkbox"]) {
+  height: theme(tideway.components.review.couponHeight);
+  padding-right: theme(tideway.space.s65);
+}
+.coupon button {
+  position: absolute;
+  right: 14px;
+  top: 13px;
+}
+.offerChoice {
+  padding-left: theme(tideway.space.s28);
+}
+.offerChoice label {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  position: relative;
+  justify-content: space-between;
+  font-size: theme(tideway.typography.size.label);
+}
+.offerChoice input {
+  position: absolute;
+  left: -28px;
+  width: theme(tideway.components.checkbox.size);
+  height: theme(tideway.components.checkbox.size);
+  accent-color: var(--blue);
+}
+.offerChoice p {
+  margin: theme(tideway.space.s4) 0;
+}
+.offerChoice details {
+  border: 0;
+  padding: 0;
+  min-height: auto;
+}
+.offerChoice summary {
+  padding: 0;
+  text-decoration: underline;
+  font-size: theme(tideway.typography.size.secondary);
+}
+.offerChoice summary:after {
+  display: none;
+}
+.infoGrid {
+  display: grid;
+  grid-template-columns: theme(tideway.grid.info);
+  gap: theme(tideway.space.s34);
+}
+.timings {
+  display: grid;
+  grid-template-columns: theme(tideway.grid.timings);
+  align-items: start;
+  gap: theme(tideway.space.s10);
+}
+.timings .journey {
+  margin-top: theme(tideway.space.s30);
+}
+.airportTime {
+  display: grid;
+  gap: theme(tideway.space.s5);
+}
+.airportTime p {
+  font-size: theme(tideway.typography.size.secondary);
+}
+.airportTime h2 {
+  font-weight: theme(tideway.typography.weight.bold);
+}
+.amenities {
+  font-size: theme(tideway.typography.size.secondary);
+  color: var(--muted);
+}
+.amenities svg {
+  color: var(--blue);
+}
+.refund {
+  text-align: center;
+  margin: theme(tideway.space.s18) 0 theme(tideway.space.s9);
+  --progress: theme(tideway.colors.nonRefundable);
+}
+.refundable {
+  --progress: theme(tideway.colors.refundable);
+}
+.refund > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-top: theme(tideway.space.s8);
+}
+.refund > div:before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 2px) 0 auto;
+  background: var(--progress);
+  height: theme(tideway.components.review.progressHeight);
+  opacity: theme(tideway.components.review.progressOpacity);
+}
+.refund svg {
+  background: var(--progress);
+  color: theme(tideway.colors.surface);
+  padding: theme(tideway.space.s4);
+  border-radius: theme(tideway.radius.round);
+  width: theme(tideway.components.review.progressIcon);
+  height: theme(tideway.components.review.progressIcon);
+  z-index: theme(tideway.layers.raised);
+}
+.fareChoices {
+  display: grid;
+  grid-template-columns: theme(tideway.grid.equalThree);
+  gap: theme(tideway.space.s12);
+}
+.fareChoices button {
+  border: theme(tideway.border.thin) solid var(--line);
+  border-radius: theme(tideway.radius.chip);
+  text-align: left;
+  padding: theme(tideway.space.s14);
+  display: grid;
+  gap: theme(tideway.space.s6);
+}
+.review .checkoutBar {
+  position: sticky;
+  bottom: 0;
+  z-index: theme(tideway.layers.checkout);
+  box-shadow: theme(tideway.shadows.checkout);
+  padding: theme(tideway.space.s9) theme(tideway.space.s18);
+  border-radius: theme(tideway.radius.sheet) theme(tideway.radius.sheet) 0 0;
+  margin-top: auto;
+}
+.checkoutBar del {
+  color: theme(tideway.colors.oldPrice);
+}
+.checkoutBar .outline {
+  background: var(--sky);
+  color: var(--blue);
+  border: none;
+}
+@media (max-width: theme(tideway.breakpoints.routeBar)) {
+  .flightRow {
+    gap: theme(tideway.space.s6);
+  }
+  .flightTime b,
+  .flightCost b {
+    font-size: theme(tideway.typography.size.lead);
+  }
+  .carrier .wing {
+    display: none;
+  }
+  .offers > div {
+    padding: theme(tideway.space.s10) theme(tideway.space.s18);
+    gap: theme(tideway.space.s6);
+  }
+  .offers > div > svg {
+    display: none;
+  }
+  .infoGrid {
+    grid-template-columns: theme(tideway.grid.single);
+    gap: theme(tideway.space.s18);
+  }
+  .review {
+    grid-template-columns: theme(tideway.grid.reviewTablet);
+  }
+  .routeBar {
+    grid-template-columns: theme(tideway.grid.equalThree);
+  }
+  .routeBar .btn {
+    border-radius: theme(tideway.radius.control);
+  }
+  .filters {
+    padding: theme(tideway.space.s13);
+  }
+  .flightRow .btn {
+    min-width: theme(tideway.components.search.buttonMin);
+  }
+  .review .paper {
+    padding: theme(tideway.space.s16);
+  }
+  .flightCost strong {
+    font-size: theme(tideway.typography.size.compact);
+  }
+}
+@media (max-width: theme(tideway.breakpoints.sidebar)) {
+  .listing {
+    grid-template-columns: theme(tideway.grid.single);
+    gap: theme(tideway.space.s14);
+  }
+  .filters .filterBody {
+    display: none;
+  }
+  .filters.shown .filterBody {
+    display: grid;
+    grid-template-columns: theme(tideway.grid.tablet);
+  }
+  .filters > .line {
+    padding: 0;
+  }
+  .review {
+    grid-template-columns: theme(tideway.grid.single);
+  }
+  .reviewMain {
+    display: contents;
+  }
+  .reviewMain article {
+    order: -1;
+  }
+  .review .checkoutBar {
+    bottom: 0;
+  }
+  .review aside {
+    display: grid;
+    grid-template-columns: theme(tideway.grid.tablet);
+    align-items: start;
+  }
+  .review .checkoutBar {
+    position: sticky;
+  }
+}
+@media (max-width: theme(tideway.breakpoints.flightMobile)) {
+  .stage {
+    padding: theme(tideway.space.s14) 0 theme(tideway.space.s28);
+  }
+  .desk {
+    width: theme(tideway.layout.tabletWidth);
+  }
+  .routeBar {
+    grid-template-columns: theme(tideway.grid.tablet);
+  }
+  .routeCell {
+    padding: theme(tideway.space.s8);
+  }
+  .routeBar .routeCell :is(input, select, b) {
+    font-size: theme(tideway.typography.size.body);
+  }
+  .partyPop {
+    right: auto;
+    left: 0;
+  }
+  .specials {
+    gap: theme(tideway.space.s6);
+  }
+  .specials b {
+    width: 100%;
+  }
+  .specials button {
+    font-size: theme(tideway.typography.size.caption);
+    padding: theme(tideway.space.s3) theme(tideway.space.s7);
+  }
+  .filters.shown .filterBody,
+  .review aside {
+    grid-template-columns: theme(tideway.grid.single);
+  }
+  .offers {
+    grid-template-columns: theme(tideway.grid.single);
+  }
+  .offers > div:not(:first-of-type) {
+    display: none;
+  }
+  .offers > div {
+    justify-content: center;
+    gap: theme(tideway.space.s12);
+  }
+  .offers > div > svg {
+    display: block;
+  }
+  .dates {
+    overflow: auto;
+    grid-template-columns: theme(tideway.grid.datesMobile);
+  }
+  .sorts button {
+    font-size: theme(tideway.typography.size.caption);
+  }
+  .sorts small {
+    font-size: theme(tideway.typography.size.micro);
+  }
+  .result {
+    padding: theme(tideway.space.s18) theme(tideway.space.s13)
+      theme(tideway.space.s8);
+  }
+  .flightRow {
+    grid-template-columns: theme(tideway.grid.flightMobile);
+    gap: theme(tideway.space.s10);
+  }
+  .carrier {
+    grid-column: 1/-1;
+  }
+  .carrier .wing {
+    display: flex;
+    width: theme(tideway.components.carrier.mobileWidth);
+    height: theme(tideway.components.carrier.mobileHeight);
+  }
+  .carrier > div {
+    display: flex;
+    gap: theme(tideway.space.s10);
+  }
+  .flightTime:first-of-type,
+  .flightRow > .flightTime:nth-child(2) {
+    text-align: left;
+  }
+  .flightRow > .flightTime:nth-child(4) {
+    text-align: right;
+  }
+  .flightCost {
+    grid-column: span 2;
+    text-align: left;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: theme(tideway.space.s4) theme(tideway.space.s8);
+  }
+  .flightCost strong {
+    width: 100%;
+  }
+  .resultFoot small {
+    display: none;
+  }
+  .resultFoot {
+    margin-top: theme(tideway.space.s6);
+  }
+  .review h2,
+  .review h3 {
+    font-size: theme(tideway.typography.size.title);
+    line-height: theme(tideway.typography.leading.l26);
+  }
+  .review .checkoutBar {
+    padding: theme(tideway.space.s8);
+  }
+  .checkoutBar .bar {
+    gap: theme(tideway.space.s5);
+  }
+  .checkoutBar :is(.outline, .btn) {
+    min-width: 0;
+    padding: 0 theme(tideway.space.s9);
+    margin: 0;
+    gap: theme(tideway.space.s4);
+    font-size: theme(tideway.typography.size.secondary);
+  }
+  .checkoutBar del {
+    display: none;
+  }
+  .review .checkoutBar .line {
+    gap: theme(tideway.space.s4);
+  }
+  .fareChoices {
+    grid-template-columns: theme(tideway.grid.single);
+  }
+  .timings {
+    grid-template-columns: theme(tideway.grid.timingsMobile);
+  }
+  .infoGrid .bar {
+    gap: theme(tideway.space.s5);
+  }
+  .review {
+    gap: theme(tideway.space.s12);
+  }
+  .airportTime p {
+    font-size: theme(tideway.typography.size.caption);
+  }
+  .flightCost b {
+    font-size: theme(tideway.typography.size.title);
+  }
+  .review .paper {
+    border-radius: theme(tideway.radius.card);
+  }
+}
+.rowActions {
+  display: grid;
+  gap: theme(tideway.space.s8);
+}
+.priceLock {
+  background: var(--sky);
+  color: var(--blue);
+  border-radius: theme(tideway.radius.control);
+  min-height: theme(tideway.components.checkbox.rowHeight);
+  padding: theme(tideway.space.s4);
+  font-size: theme(tideway.typography.size.secondary);
+}
+.priceLock:hover {
+  background: theme(tideway.colors.lockHover);
+}
+@media (max-width: theme(tideway.breakpoints.flightMobile)) {
+  .rowActions {
+    gap: theme(tideway.space.s4);
+  }
+  .priceLock {
+    font-size: theme(tideway.typography.size.compact);
+    line-height: theme(tideway.typography.leading.l14);
+  }
+}

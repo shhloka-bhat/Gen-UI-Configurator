@@ -1,0 +1,565 @@
+@import "tailwindcss";
+@config "../../design/design-config.ts";
+:root {
+  --ink: theme(tideway.colors.ink);
+  --muted: theme(tideway.colors.muted);
+  --blue: theme(tideway.colors.blue);
+  --sky: theme(tideway.colors.sky);
+  --line: theme(tideway.colors.line);
+  --mist: theme(tideway.colors.mist);
+  --night: theme(tideway.colors.night);
+}
+.accountWidth {
+  max-width: theme(tideway.layout.account);
+}
+.tripWidth {
+  width: theme(tideway.layout.tripType);
+}
+.dateTile {
+  min-width: theme(tideway.layout.dateTile);
+}
+.businessText {
+  color: var(--ink);
+}
+.businessCopy {
+  color: var(--muted);
+}
+body {
+  font: theme(tideway.typography.size.body) /
+    theme(tideway.typography.leading.l20) theme(tideway.typography.family);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  min-width: 0;
+}
+h1,
+h2,
+h3,
+h4,
+strong,
+b {
+  font-weight: theme(tideway.typography.weight.semibold);
+  text-wrap: pretty;
+}
+h1 {
+  font-size: theme(tideway.typography.size.hero);
+  line-height: theme(tideway.typography.leading.l56);
+  letter-spacing: theme(tideway.typography.tracking.display);
+  font-weight: theme(tideway.typography.weight.bold);
+}
+h2 {
+  font-size: theme(tideway.typography.size.section);
+  line-height: theme(tideway.typography.leading.l44);
+  letter-spacing: theme(tideway.typography.tracking.display);
+}
+h3 {
+  font-size: theme(tideway.typography.size.heading);
+  line-height: theme(tideway.typography.leading.l32);
+  letter-spacing: theme(tideway.typography.tracking.heading);
+}
+h4,
+.brand {
+  font-size: theme(tideway.typography.size.title);
+  line-height: theme(tideway.typography.leading.l28);
+  font-weight: theme(tideway.typography.weight.semibold);
+}
+p,
+small,
+.row {
+  color: var(--muted);
+}
+small,
+.eyebrow {
+  font-size: theme(tideway.typography.size.caption);
+  line-height: theme(tideway.typography.leading.l16);
+}
+.eyebrow {
+  font-weight: theme(tideway.typography.weight.semibold);
+  letter-spacing: theme(tideway.typography.tracking.eyebrow);
+  text-transform: uppercase;
+  color: theme(tideway.colors.eyebrow);
+}
+.lead {
+  font-size: theme(tideway.typography.size.lead);
+  line-height: theme(tideway.typography.leading.l28);
+}
+.intro {
+  font-size: theme(tideway.typography.size.intro);
+  line-height: theme(tideway.typography.leading.l24);
+}
+.wrap {
+  width: theme(tideway.layout.container);
+  margin: auto;
+}
+section,
+footer {
+  padding: theme(tideway.space.s48) 0;
+}
+.sky,
+.selected {
+  background: var(--sky);
+}
+.mist,
+.row:nth-child(odd) {
+  background: var(--mist);
+}
+.night,
+footer {
+  background: var(--night);
+  color: theme(tideway.colors.inverse);
+}
+.night :is(p, .eyebrow) {
+  color: inherit;
+}
+.stack,
+.group,
+.tight,
+.loose {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: theme(tideway.space.s12);
+}
+.group {
+  gap: theme(tideway.space.s16);
+}
+.tight {
+  gap: theme(tideway.space.s8);
+}
+.loose {
+  gap: theme(tideway.space.s24);
+}
+.two,
+.three,
+.four,
+.hero,
+.split,
+.wide {
+  display: grid;
+  align-items: start;
+  gap: theme(tideway.space.s20);
+  grid-template-columns: theme(tideway.grid.two);
+}
+.three {
+  grid-template-columns: theme(tideway.grid.three);
+}
+.four {
+  grid-template-columns: theme(tideway.grid.four);
+  gap: theme(tideway.space.s32);
+}
+.hero {
+  grid-template-columns: theme(tideway.grid.hero);
+  gap: theme(tideway.space.s20);
+}
+.split {
+  grid-template-columns: theme(tideway.grid.split);
+  gap: theme(tideway.space.s40);
+}
+.wide {
+  grid-template-columns: theme(tideway.grid.wide);
+  gap: theme(tideway.space.s32);
+}
+.card,
+.panel {
+  border: theme(tideway.border.thin) solid var(--line);
+  border-radius: theme(tideway.radius.card);
+  background: theme(tideway.colors.surface);
+  padding: theme(tideway.space.s20);
+  color: var(--ink);
+}
+.panel {
+  padding: theme(tideway.space.s24);
+}
+.pad {
+  padding: theme(tideway.space.s32);
+  border-radius: theme(tideway.radius.card);
+}
+.bar,
+.line,
+.row,
+.brand,
+nav,
+header .wrap {
+  display: flex;
+  align-items: center;
+  gap: theme(tideway.space.s12);
+  flex-wrap: wrap;
+}
+.line,
+.row,
+header .wrap {
+  justify-content: space-between;
+}
+.row {
+  padding: theme(tideway.space.s4) theme(tideway.space.s8);
+  border-radius: theme(tideway.radius.row);
+  flex-wrap: nowrap;
+}
+.row b {
+  text-align: right;
+  color: var(--ink);
+  font-weight: theme(tideway.typography.weight.medium);
+}
+.rows {
+  display: grid;
+  gap: theme(tideway.space.s4);
+}
+header {
+  border-bottom: theme(tideway.border.thin) solid var(--line);
+}
+header .wrap {
+  padding: theme(tideway.space.s12) theme(tideway.space.s20);
+  min-height: theme(tideway.components.header.height);
+}
+nav {
+  margin-left: auto;
+  gap: theme(tideway.space.s4);
+}
+.brand svg,
+.accent {
+  color: theme(tideway.colors.accent);
+}
+button,
+a,
+summary,
+select {
+  cursor: pointer;
+}
+button,
+a,
+summary {
+  font-weight: theme(tideway.typography.weight.medium);
+}
+button:disabled {
+  opacity: theme(tideway.components.disabled.opacity);
+  cursor: not-allowed;
+}
+a:hover,
+button.plain:hover {
+  text-decoration: underline;
+}
+.btn,
+nav a,
+.segments button,
+.outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: theme(tideway.space.s8);
+  padding: 0 theme(tideway.space.s16);
+  min-height: theme(tideway.components.button.height);
+  border-radius: theme(tideway.radius.control);
+  align-self: flex-start;
+  width: fit-content;
+  text-align: center;
+}
+.btn {
+  background: var(--blue);
+  color: theme(tideway.colors.surface);
+  min-width: theme(tideway.components.button.minWidth);
+  margin: theme(tideway.space.s4);
+}
+.btn:hover {
+  background: theme(tideway.colors.primaryHover);
+  text-decoration: none;
+}
+.outline,
+.segments button {
+  border: theme(tideway.border.thin) solid theme(tideway.colors.controlBorder);
+  background: var(--mist);
+  color: var(--ink);
+}
+.outline {
+  margin: theme(tideway.space.s4);
+}
+.segments {
+  display: flex;
+  gap: theme(tideway.space.s4);
+}
+.segments button {
+  flex: 1;
+  padding: theme(tideway.space.s6) theme(tideway.space.s4);
+  font-size: theme(tideway.typography.size.caption);
+  line-height: theme(tideway.typography.leading.l16);
+  flex-direction: column;
+  gap: theme(tideway.space.s4);
+}
+.segments button[aria-pressed="true"],
+.outline:hover,
+.seat[aria-pressed="true"] {
+  background: var(--sky);
+  border-color: theme(tideway.colors.selectedBorder);
+  color: theme(tideway.colors.selectedText);
+}
+nav a.active,
+nav a:hover,
+.badge {
+  background: var(--sky);
+  color: theme(tideway.colors.badge);
+  text-decoration: none;
+}
+.badge {
+  padding: theme(tideway.space.s4) theme(tideway.space.s8);
+  width: fit-content;
+  font-weight: theme(tideway.typography.weight.medium);
+  font-size: theme(tideway.typography.size.caption);
+  line-height: theme(tideway.typography.leading.l16);
+  border-radius: theme(tideway.radius.badge);
+}
+.green,
+.segments .green {
+  background: theme(tideway.colors.successBg);
+  color: theme(tideway.colors.successText);
+  border-color: var(--line);
+}
+.tiles button {
+  min-height: theme(tideway.components.tile.height);
+  border-color: var(--line);
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: theme(tideway.space.s8);
+  font-weight: theme(tideway.typography.weight.medium);
+}
+input:not([type="checkbox"]),
+select,
+textarea,
+details {
+  border: theme(tideway.border.thin) solid theme(tideway.colors.controlBorder);
+  border-radius: theme(tideway.radius.control);
+  width: 100%;
+  min-height: theme(tideway.components.input.height);
+  background: theme(tideway.colors.surface);
+  padding: theme(tideway.space.s8) theme(tideway.space.s15);
+  font: theme(tideway.typography.weight.regular)
+    theme(tideway.typography.size.body) / theme(tideway.typography.leading.l20)
+    theme(tideway.typography.family);
+  color: var(--ink);
+}
+summary {
+  list-style: none;
+  padding: theme(tideway.space.s6) 0;
+}
+summary:after {
+  content: "⌄";
+  float: right;
+  font-size: theme(tideway.typography.size.title);
+}
+details[open] summary:after {
+  transform: rotate(180deg);
+}
+details p {
+  padding: theme(tideway.space.s12) 0 theme(tideway.space.s4);
+}
+.check {
+  flex-direction: row;
+  align-items: center;
+  gap: theme(tideway.space.s12);
+  min-height: theme(tideway.components.checkbox.rowHeight);
+}
+input[type="checkbox"] {
+  width: theme(tideway.components.checkbox.size);
+  height: theme(tideway.components.checkbox.size);
+  accent-color: var(--blue);
+}
+footer a {
+  font-weight: theme(tideway.typography.weight.regular);
+}
+.legal {
+  border-top: theme(tideway.border.thin) solid theme(tideway.colors.footerRule);
+  padding-top: theme(tideway.space.s24);
+}
+.notice {
+  color: theme(tideway.colors.danger);
+  padding: theme(tideway.space.s12);
+  border-radius: theme(tideway.radius.control);
+  background: theme(tideway.colors.dangerBg);
+}
+.seat {
+  background: var(--mist);
+  border: theme(tideway.border.thin) solid theme(tideway.colors.seatBorder);
+  border-radius: theme(tideway.radius.seat);
+  width: theme(tideway.components.seat.width);
+  height: theme(tideway.components.seat.height);
+}
+.seat:disabled {
+  background: theme(tideway.colors.unavailable);
+}
+.seat:nth-child(3) {
+  margin-right: theme(tideway.space.s16);
+}
+.scroll {
+  overflow: auto;
+  max-height: theme(tideway.components.scroll.maxHeight);
+}
+.counter button {
+  width: theme(tideway.components.counter.size);
+  min-height: theme(tideway.components.counter.size);
+}
+.counter {
+  white-space: nowrap;
+}
+.counter output {
+  display: inline-block;
+  text-align: center;
+  width: theme(tideway.components.counter.value);
+}
+.plain {
+  color: theme(tideway.colors.link);
+  text-align: left;
+}
+.loader {
+  min-height: 50vh;
+}
+hr {
+  border-color: var(--line);
+}
+:focus-visible {
+  outline: theme(tideway.components.focus.width) solid
+    theme(tideway.colors.focus);
+  outline-offset: theme(tideway.components.focus.offset);
+}
+@media (max-width: theme(tideway.breakpoints.tablet)) {
+  .wrap {
+    width: theme(tideway.layout.tabletWidth);
+  }
+  .three,
+  .four {
+    grid-template-columns: theme(tideway.grid.two);
+  }
+  .hero,
+  .wide,
+  .split {
+    grid-template-columns: theme(tideway.grid.tablet);
+    gap: theme(tideway.space.s16);
+  }
+  h1 {
+    font-size: theme(tideway.typography.size.tabletHero);
+    line-height: theme(tideway.typography.leading.l46);
+  }
+  .panel,
+  .pad {
+    padding: theme(tideway.space.s18);
+  }
+  .card {
+    padding: theme(tideway.space.s16);
+  }
+  .three > .three {
+    grid-template-columns: theme(tideway.grid.single);
+  }
+}
+@media (max-width: theme(tideway.breakpoints.stack)) {
+  .two,
+  .three,
+  .hero,
+  .wide,
+  .split {
+    grid-template-columns: theme(tideway.grid.single);
+    gap: theme(tideway.space.s16);
+  }
+  .wrap {
+    width: theme(tideway.layout.mobileWidth);
+  }
+  section,
+  footer {
+    padding: theme(tideway.space.s32) 0;
+  }
+  header .wrap {
+    padding: theme(tideway.space.s12) 0;
+  }
+  nav a {
+    padding: 0 theme(tideway.space.s9);
+    min-height: theme(tideway.components.checkbox.rowHeight);
+  }
+  h1 {
+    font-size: theme(tideway.typography.size.mobileHero);
+    line-height: theme(tideway.typography.leading.l41);
+  }
+  h2 {
+    font-size: theme(tideway.typography.size.mobileSection);
+    line-height: theme(tideway.typography.leading.l34);
+  }
+  h3 {
+    font-size: theme(tideway.typography.size.price);
+    line-height: theme(tideway.typography.leading.l28);
+  }
+  .lead {
+    font-size: theme(tideway.typography.size.intro);
+    line-height: theme(tideway.typography.leading.l24);
+  }
+  .loose {
+    gap: theme(tideway.space.s18);
+  }
+  .panel,
+  .card,
+  .pad {
+    padding: theme(tideway.space.s15);
+  }
+  .card .card,
+  .panel .card {
+    padding: theme(tideway.space.s12);
+  }
+  .seat {
+    width: theme(tideway.components.seat.mobileWidth);
+    font-size: theme(tideway.typography.size.caption);
+  }
+  .seat:nth-child(3) {
+    margin-right: theme(tideway.space.s5);
+  }
+  .four {
+    gap: theme(tideway.space.s20);
+  }
+  .segments button {
+    font-size: theme(tideway.typography.size.compact);
+  }
+  .brand {
+    font-size: theme(tideway.typography.size.action);
+  }
+  .bar {
+    gap: theme(tideway.space.s7);
+  }
+}
+@media (max-width: theme(tideway.breakpoints.phone)) {
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  nav a {
+    padding: 0 theme(tideway.space.s6);
+    font-size: theme(tideway.typography.size.secondary);
+  }
+  .four {
+    grid-template-columns: theme(tideway.grid.tablet);
+  }
+  .wrap {
+    overflow-wrap: anywhere;
+  }
+  .panel .panel {
+    padding: theme(tideway.space.s10);
+  }
+  .row {
+    gap: theme(tideway.space.s6);
+  }
+}
+
+.airportPair {
+  display: grid;
+  align-items: end;
+  grid-template-columns: theme(tideway.grid.airportPair);
+  gap: theme(tideway.space.s8);
+}
+.airportSwap {
+  padding: theme(tideway.space.s8);
+}
+.resumeTrip {
+  padding-block: theme(tideway.space.s12);
+}
+.seatRow {
+  gap: theme(tideway.space.s4);
+}
+.extraDetails {
+  padding-top: theme(tideway.space.s16);
+}
